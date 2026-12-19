@@ -26,6 +26,37 @@ public class DanhSachPhuongTien {
             System.out.println(a);
         }
     }
+    public void lietKeChuaChoThue(){
+        for(PhuongTien a:list){
+            if(!a.isDaChoThue())
+                System.out.println(a.toString());
+        }
+    }
+    public void sapXepGiam(){
+        for (int i = 0; i < list.size() - 1; i++) {
+            for (int j = i + 1; j < list.size(); j++) {
+                if (list.get(i).getGiaThueNgay()
+                        < list.get(j).getGiaThueNgay()) {
+                    PhuongTien temp = list.get(i);
+                    list.set(i, list.get(j));
+                    list.set(j, temp);
+                }
+            }
+        }
+    }
+    public void xeGiaCao(){
+        PhuongTien MAX = list.get(0);
+        for(int i = 1; i < list.size(); i++){
+            if(list.get(i).getGiaThueNgay() > MAX.getGiaThueNgay())
+                MAX = list.get(i);
+        }System.out.println("Xe co gia thue cao nhat: " + MAX);
+    }
+    public void tongTienThue(int soNgay){
+        int tong = 0;
+        for(PhuongTien a:list){
+            tong += a.TinhTienThue(soNgay);
+        }System.out.println("Tong so tien neu thue tat ca trong ngay: " + tong);
+    }
     public boolean xoa(String iD){
         return list.removeIf(p -> p.getiD().equalsIgnoreCase(iD));
     }

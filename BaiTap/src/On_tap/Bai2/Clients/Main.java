@@ -37,5 +37,14 @@ public class Main {
         DanhSachPhuongTien list1 = new DanhSachPhuongTien();
         list1.DocFile("PhuongTien.txt");
         list1.lietKe();
+        System.out.println("-------------------------------");
+        list1.lietKeChuaChoThue();
+        System.out.println("-------------------------------");
+        list1.sapXepGiam();
+        list1.lietKe();
+        System.out.println("-------------------------------");
+        list1.xeGiaCao();
+        System.out.println("-------------------------------");
+        list1.tongTienThue(5);
     }
 }

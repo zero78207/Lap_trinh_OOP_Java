@@ -38,5 +38,10 @@ public abstract class PhuongTien implements IPhuongTien{
     public String getiD() {
         return iD;
     }
-    
+    public boolean isDaChoThue() {
+        return daChoThue;
+    }
+    public double getGiaThueNgay() {
+        return giaThueNgay;
+    }
 }
