@@ -1,4 +1,0 @@
-SACH|S01|Lap trinh Java|NXB Tre|2024|5|Nguyen Van An|150000
-SACH|S02|Co so du lieu|NXB Giao duc|2023|10|Tran Van Binh|120000
-TAPCHI|TC01|Tin hoc va Doi song|NXB Tre|2025|5|120
-TAPCHI|TC02|Khoa hoc Cong nghe|NXB Khoa hoc|2025|10|85

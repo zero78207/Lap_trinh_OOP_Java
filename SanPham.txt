@@ -1,6 +1,0 @@
-TV;SP01;Tivi Samsung 55;Samsung;15000000;10;55;OLED
-TL;SP02;Tu lanh LG 350L;LG;12000000;5;350;Inverter
-TV;SP03;Tivi Sony 43;Sony;9000000;8;43;LED
-TL;SP04;Tu lanh Panasonic 280L;Panasonic;10000000;3;280;Inverter
-TV;SP05;Tivi LG 65;LG;22000000;4;65;OLED
-TL;SP06;Tu lanh Toshiba 180L;Toshiba;6000000;12;180;Thuong
