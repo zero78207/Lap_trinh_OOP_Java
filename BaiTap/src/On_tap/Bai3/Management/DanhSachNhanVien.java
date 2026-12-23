@@ -7,14 +7,13 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 import java.util.*;
+import java.util.function.Predicate;
 import java.util.stream.Collector;
 import java.util.stream.Collectors;
 
-import On_tap.Bai3.Entities.NhanVien;
-import On_tap.Bai3.Entities.NhanVienChinhThuc;
-import On_tap.Bai3.Entities.NhanVienThoiVu;
+import On_tap.Bai3.Entities.*;
 
-public class DanhSachNhanVien {
+public class DanhSachNhanVien{
     private ArrayList<NhanVien> list;
 
     public DanhSachNhanVien(){
@@ -142,5 +141,35 @@ public class DanhSachNhanVien {
                 .collect(Collectors.toList());
         kq.forEach(System.out::println);
         return kq;
+    }
+    public List<String> danhSachNhanVienIt(){
+        return list.stream().filter(nv -> nv.getPhongBan().equalsIgnoreCase("IT")).map(NhanVien::getHoTen).collect(Collectors.toList());
+    }
+    public void sapXepNamSinh(){
+        list.sort(Comparator.comparingInt(NhanVien::getNamSinh).reversed().thenComparing(NhanVien::getHoTen));
+    }
+    public void xoa(){
+        list.removeIf(nv -> nv instanceof NhanVienThoiVu tv && tv.getSoGioLam() < 110);
+    }
+    public long dem(){
+        return list.stream().filter(nv -> nv.tinhLuong() > 10_000_000).count();
+    }
+    public List<String> danhSachNhanVienSau2000(){
+        return list.stream().filter(nv -> nv.getNamSinh() > 2000).map(NhanVien::getMaNV).collect(Collectors.toList());
+    }
+    public double tongLuongToanCongTy(Class<? extends NhanVien>loai){
+        return list.stream().filter(loai::isInstance).mapToDouble(NhanVien::tinhLuong).sum();
+    }
+    public double luongTrungBinhTV(){
+        return list.stream().filter(nv -> nv instanceof NhanVienThoiVu tv).collect(Collectors.averagingDouble(NhanVien::tinhLuong));
+    }
+    public String noiTen(){
+        return list.stream().filter(nv -> nv.getPhongBan().equalsIgnoreCase("IT")).map(NhanVien::getHoTen).collect(Collectors.joining(","));
+    }
+    public List<NhanVien> nhanVienLuongCaoNhat(){
+        return list.stream().sorted(Comparator.comparingDouble(NhanVien::tinhLuong).reversed()).limit(3).collect(Collectors.toList());
+    }
+    public Optional<NhanVien> nhanVienLuongCaoThuHai(){
+        return list.stream().sorted(Comparator.comparingDouble(NhanVien::tinhLuong).reversed()).skip(1).findFirst();
     }
 }
