@@ -1,0 +1,6 @@
+CT;NV01;Nguyen Van An;Ke toan;1990;12000000;3.2;5
+TV;NV02;Tran Thi Binh;Marketing;2002;120;50000
+CT;NV03;Le Van Cuong;IT;1988;15000000;4.0;9
+TV;NV04;Pham Thi Dung;IT;2003;180;60000
+CT;NV05;Hoang Van Em;Nhan su;1995;10000000;2.8;3
+TV;NV06;Vo Thi Phuong;Marketing;2001;100;45000
